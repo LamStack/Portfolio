@@ -1,25 +1,13 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const SITE_URL = "https://lameesadel.vercel.app";
+const SITE_URL = "https://laportfolio-lamstack.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Lamees Adel, Computer Engineer & AI Builder",
   description:
-    "Portfolio of Lamees Adel: Computer Engineering student, Azure AI Engineer Associate, and builder of AI products like Auctor, Wafid, and BlinkTalk.",
+    "Portfolio of Lamees Adel: Computer Engineering student, Azure AI Engineer Associate, and builder of AI products like Auctor, BlinkTalk, Wafid and Wasl.",
   keywords: [
     "Lamees Adel",
     "Computer Engineer",
@@ -31,7 +19,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Lamees Adel, Computer Engineer & AI Builder",
-    description: "Projects, experience, certifications, and a mini arcade.",
+    description: "A live Morse decoder, the projects behind it, and a mini arcade.",
     url: SITE_URL,
     siteName: "Lamees Adel",
     images: ["/images/profile.jpg"],
@@ -40,18 +28,15 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Lamees Adel, Computer Engineer & AI Builder",
-    description: "Projects, experience, certifications, and a mini arcade.",
+    description: "A live Morse decoder, the projects behind it, and a mini arcade.",
     images: ["/images/profile.jpg"],
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} antialiased`}
-    >
-      <body className="bg-bg text-text">
+    <html lang="en">
+      <body>
         {children}
         <script
           src="https://dev.wzrd.to/experience.js"
@@ -62,3 +47,5 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     </html>
   );
 }
+
+export const viewport = { themeColor: "#eef0f5" };

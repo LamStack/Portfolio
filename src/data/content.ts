@@ -1,115 +1,169 @@
-export const experience = [
+export const socials = {
+  github: "https://github.com/LamStack",
+  linkedin: "https://www.linkedin.com/in/lamees-adel/",
+  email: "lamees1dawood@outlook.com",
+};
+
+export type PathKind = "work" | "award" | "volunteer" | "study";
+
+export type PathEntry = {
+  kind: PathKind;
+  title: string;
+  org: string;
+  date: string;
+  description?: string;
+  image?: { src: string; alt: string; w: number; h: number };
+  current?: boolean;
+};
+
+export type PathYear = { year: string; entries: PathEntry[] };
+
+export const path: PathYear[] = [
   {
-    role: "Project Coordinator",
-    org: "GITEX Global 2025 (Tech Innovators Program)",
-    period: "2025 · 1 week",
-    description:
-      "Led a team of students to present and demonstrate a group of projects at GITEX Global 2025, including an Azure AI language-learning chatbot. Engaged visitors, explained technical concepts to both technical and non-technical audiences, and represented the project in a professional environment.",
+    year: "2026",
+    entries: [
+      {
+        kind: "study",
+        title: "Graduating, BSc Computer Engineering",
+        org: "University of Bahrain",
+        date: "Dec 2026",
+        description: "Four years of signals, circuits, embedded systems and a lot of side projects.",
+        current: true,
+      },
+      {
+        kind: "work",
+        title: "Product & AI Engineering Intern",
+        org: "DOO",
+        date: "2026, ongoing",
+        description:
+          "Back at DOO after the Builders League, working across product and AI engineering on a three-month internship.",
+        current: true,
+      },
+      {
+        kind: "work",
+        title: "AI Builder",
+        org: "DOO, MK Labs Builders League",
+        date: "Aug to Sep 2026",
+        description:
+          "University-recognized internship in DOO's MK Labs program. Built AI prototypes and integration connectors and shipped working demos under real deadlines.",
+      },
+      {
+        kind: "volunteer",
+        title: "Volunteer, Guide & Organizer",
+        org: "University of Bahrain",
+        date: "Induction week 2026/2027",
+        description:
+          "Came back as a returning volunteer to guide new students around campus and help organize the week.",
+      },
+      {
+        kind: "award",
+        title: "1st Place, Senior Projects Exhibition",
+        org: "University of Bahrain",
+        date: "2026",
+        description: "BlinkTalk, the blink-to-speech system at the top of this page, took first place.",
+        image: { src: "/images/award-senior-projects.jpg", alt: "BlinkTalk at the Senior Projects Exhibition", w: 480, h: 335 },
+      },
+      {
+        kind: "award",
+        title: "4th Place & DOO Automation Award",
+        org: "Startup Bahrain",
+        date: "May 2026",
+        description:
+          "Pitched Auctor, an AI ecosystem that judges hiring on real problem solving. Made the final, placed 4th and won the DOO Automation Award.",
+        image: { src: "/images/award-doo.jpg", alt: "Startup Bahrain award ceremony", w: 480, h: 270 },
+      },
+      {
+        kind: "award",
+        title: "5th Place, AWS AI GameDay",
+        org: "Amazon Web Services",
+        date: "2026",
+        description: "Placed 5th of 8 teams in a hands-on AWS AI challenge.",
+        image: { src: "/images/award-aws-gameday.jpg", alt: "AWS AI GameDay", w: 480, h: 853 },
+      },
+    ],
   },
   {
-    role: "AI Builder",
-    org: "DOO (Builders League Program)",
-    period: "Aug 4 to Sep 4, 2026 · 1 month",
-    description:
-      "One-month internship with DOO's Builders League program, building AI-powered prototypes and shipping working demos under real time constraints.",
+    year: "2025",
+    entries: [
+      {
+        kind: "work",
+        title: "Project Coordinator",
+        org: "GITEX Global 2025, Tech Innovators Program",
+        date: "Oct 2025, 1 week",
+        description:
+          "Led a student team demoing projects at GITEX Global, including our Azure AI language-learning chatbot. Explained the tech to engineers and non-engineers all week.",
+      },
+      {
+        kind: "volunteer",
+        title: "Student Volunteer",
+        org: "University of Bahrain",
+        date: "Induction week 2025/2026",
+        description: "Helped new students find their way into the university community.",
+      },
+      {
+        kind: "volunteer",
+        title: "Exhibitor",
+        org: "BITEX / MEET ICT 2025",
+        date: "2025",
+        description: "Represented and exhibited student project work.",
+        image: { src: "/images/volunteer-bitex.jpg", alt: "Exhibiting at BITEX MEET ICT 2025", w: 480, h: 319 },
+      },
+      {
+        kind: "volunteer",
+        title: "Ambassador",
+        org: "ThinkSmart for Development and Training",
+        date: "Feb 2025, 1 month",
+        description: "Worked the University of Bahrain career fair, talking with students about career development.",
+      },
+    ],
+  },
+  {
+    year: "2022",
+    entries: [
+      {
+        kind: "study",
+        title: "Started BSc Computer Engineering",
+        org: "University of Bahrain",
+        date: "2022",
+      },
+    ],
   },
 ];
 
-export const volunteering = [
-  {
-    role: "Volunteer, Guide & Organizer",
-    org: "University of Bahrain",
-    period: "2026 to 2027",
-    description:
-      "Guided colleagues around campus and helped organize the 2026/2027 induction week as a returning volunteer.",
-  },
-  {
-    role: "Ambassador",
-    org: "ThinkSmart for Development and Training",
-    period: "Feb 2025 · 1 month",
-    description:
-      "Volunteered at the University of Bahrain's career fair, connecting with students and sharing insights on career development.",
-  },
-  {
-    role: "Student Volunteer",
-    org: "University of Bahrain",
-    period: "2025 / 2026",
-    description:
-      "Contributed to the induction week, helping new students connect with the university community.",
-  },
-  {
-    role: "Exhibitor Volunteer",
-    org: "BITEX / MEET ICT 2025",
-    period: "2025",
-    description:
-      "Represented and exhibited student projects at BITEX MEET ICT 2025.",
-  },
-];
+export type Cert = { name: string; issuer: string; date?: string; id?: string; url?: string };
 
-export const achievements = [
+export const certifications: Cert[] = [
   {
-    title: "4th Place & DOO Automation Award",
-    org: "Startup Bahrain",
-    date: "May 2026",
-    description:
-      "Finalist for developing Auctor, an AI ecosystem redefining hiring through real-world problem-solving analysis. Placed 4th and won the DOO Automation Award along the way.",
-    image: "/images/award-doo.jpg",
-  },
-  {
-    title: "1st Place, Senior Projects Exhibition",
-    org: "University of Bahrain",
-    date: "2026",
-    description:
-      "Won first place at the Senior Projects Exhibition for BlinkTalk, an assistive blink-to-speech communication system.",
-    image: "/images/award-senior-projects.jpg",
-  },
-  {
-    title: "5th Place, AWS AI GameDay Challenge",
-    org: "AWS",
-    date: "2026",
-    description:
-      "Placed 5th out of 8 competing teams at the AWS AI GameDay challenge.",
-    image: "/images/award-aws-gameday.jpg",
-  },
-  {
-    title: "Exhibitor, BITEX / MEET ICT 2025",
-    org: "BITEX",
-    date: "2025",
-    description:
-      "Represented and exhibited student project work at BITEX MEET ICT 2025.",
-    image: "/images/volunteer-bitex.jpg",
-  },
-];
-
-export const certifications = [
-  {
-    name: "Microsoft Certified: Azure AI Engineer Associate",
-    issuer: "Microsoft",
-    date: "Nov 2024",
-    credentialId: "328E98F8A58F7683",
-  },
-  {
-    name: "Ethics of Artificial Intelligence",
-    issuer: "Coursera",
-    date: "Mar 2025",
+    name: "HCIA-AI",
+    issuer: "Huawei",
+    date: "Dec 2026",
   },
   {
     name: "Python for Data Science, AI & Development",
     issuer: "IBM",
     date: "Aug 2025",
-    credentialId: "SPWDBRASDIQO",
+    id: "SPWDBRASDIQO",
+    url: "https://www.coursera.org/account/accomplishments/records/SPWDBRASDIQO",
   },
   {
     name: "Generative AI: Introduction and Applications",
     issuer: "IBM",
     date: "Aug 2025",
-    credentialId: "JO1ZFPUY8DZB",
+    id: "JO1ZFPUY8DZB",
+    url: "https://www.coursera.org/account/accomplishments/records/JO1ZFPUY8DZB",
   },
   {
-    name: "Introduction to Artificial Intelligence (AI)",
+    name: "Introduction to Artificial Intelligence",
     issuer: "IBM",
     date: "Aug 2025",
-    credentialId: "VVBZ0GGIEYP4",
+    id: "VVBZ0GGIEYP4",
+    url: "https://www.coursera.org/account/accomplishments/records/VVBZ0GGIEYP4",
+  },
+  {
+    name: "Ethics of Artificial Intelligence",
+    issuer: "Coursera",
+    date: "Mar 2025",
+    url: "https://coursera.org/share/1a5ae1540849ba6b5448f7674a427248",
   },
   {
     name: "Essentials of Career Development",
@@ -117,35 +171,19 @@ export const certifications = [
   },
 ];
 
-export const skills = {
-  Programming: ["Python", "Java", "C/C++", "C#"],
-  Web: ["HTML", "CSS", "JavaScript", "Next.js", "React", "Streamlit"],
-  "AI & Tools": [
-    "Azure AI",
-    "OpenAI APIs",
-    "MongoDB",
-    "NLP",
-    "Computer Vision",
-    "Embedded Systems",
-  ],
-  Hardware: ["Raspberry Pi", "Arduino", "Unity", "Twilio"],
-  "Working with people": [
-    "Leadership",
-    "Communication",
-    "Problem Solving",
-    "Critical Thinking",
-    "Teamwork",
-  ],
+export const azure: Cert = {
+  name: "Azure AI Engineer Associate",
+  issuer: "Microsoft Certified",
+  date: "Nov 2024",
+  id: "328E98F8A58F7683",
+  url: "https://learn.microsoft.com/api/credentials/share/en-us/lameesdaoud-4628/328E98F8A58F7683?sharingId=901E81B64F5B615F",
 };
 
-export const education = {
-  school: "University of Bahrain",
-  degree: "Bachelor of Computer Engineering",
-  period: "2022 to 2026, Current",
-};
-
-export const socials = {
-  github: "https://github.com/LamStack",
-  linkedin: "https://www.linkedin.com/in/lamees-adel/",
-  email: "lamees1dawood@outlook.com",
-};
+export const stack: { group: string; items: string }[] = [
+  { group: "Languages", items: "Python, Java, C/C++, C#, JavaScript, TypeScript, SQL" },
+  { group: "Web", items: "Next.js, React, HTML, CSS, Streamlit, Firebase, Prisma, PostgreSQL, MongoDB" },
+  { group: "AI", items: "Azure AI, Claude API, OpenAI APIs, MediaPipe, NLP, computer vision, AI agents" },
+  { group: "Hardware", items: "Raspberry Pi, Arduino, embedded systems, Twilio, Unity" },
+  { group: "People", items: "Leading teams, pitching, explaining tech to non-engineers" },
+  { group: "Languages I speak", items: "Arabic (native), English (fluent)" },
+];
