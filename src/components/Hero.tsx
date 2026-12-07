@@ -166,11 +166,20 @@ export function Hero() {
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
-    const css = getComputedStyle(document.documentElement);
-    const cobalt = css.getPropertyValue("--cobalt").trim() || "#1f2fff";
-    const soft = css.getPropertyValue("--cobalt-soft").trim() || "#dfe3ff";
-    const flare = css.getPropertyValue("--flare").trim() || "#ff3d2e";
-    const ink = css.getPropertyValue("--ink").trim() || "#0e1233";
+    let cobalt = "#1f2fff";
+    let soft = "#dfe3ff";
+    let flare = "#ff3d2e";
+    let ink = "#0e1233";
+    const readColors = () => {
+      const css = getComputedStyle(document.documentElement);
+      cobalt = css.getPropertyValue("--cobalt").trim() || cobalt;
+      soft = css.getPropertyValue("--cobalt-soft").trim() || soft;
+      flare = css.getPropertyValue("--flare").trim() || flare;
+      ink = css.getPropertyValue("--ink").trim() || ink;
+    };
+    readColors();
+    const themeWatch = new MutationObserver(readColors);
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const draw = () => {
       raf = requestAnimationFrame(draw);
@@ -246,6 +255,7 @@ export function Hero() {
       cancelAnimationFrame(raf);
       ro.disconnect();
       io.disconnect();
+      themeWatch.disconnect();
     };
   }, []);
 
