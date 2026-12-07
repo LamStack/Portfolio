@@ -28,7 +28,7 @@ export const projects: Project[] = [
       "An assistive communication system for people who can't speak or move. A Raspberry Pi camera tracks blinks with MediaPipe Face Mesh, reads them as Morse code and turns that into text, speech, calls and SMS through Twilio, with autocomplete to speed things up. The decoder at the top of this page is a browser version of it.",
     tags: ["Raspberry Pi", "MediaPipe", "Computer vision", "Twilio"],
     repo: "https://github.com/LamStack/BlinkTalk-website",
-    live: "https://blink-talk-website.vercel.app",
+    live: "https://blinktalk-project-website.vercel.app",
     highlight: "1st place, Senior Projects",
   },
   {
