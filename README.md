@@ -39,6 +39,15 @@ assembled in `src/app/page.tsx`. `SmoothScroll.tsx` wires up Lenis and GSAP's
 ticker; it also intercepts in-page anchor links so nav clicks scroll smoothly
 instead of jumping.
 
+## Lead form
+
+The "Work with me" form in the contact section posts to `src/app/api/lead/route.ts`,
+which forwards each enquiry as JSON to the URL in the `LEAD_WEBHOOK_URL` environment
+variable (Formspree, Zapier, Make, a Slack incoming webhook or a Google Apps Script all
+work; the payload includes a ready-made `text` summary). Set it in the Vercel project's
+environment variables. Until it's set, the form opens the visitor's email app with the
+enquiry filled in, so no message is lost. Options live in `src/data/lead.ts`.
+
 ## Deploy
 
 Deploys as a standard Next.js app, push to a Vercel project pointed at this repo.

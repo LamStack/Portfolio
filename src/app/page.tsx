@@ -7,20 +7,22 @@ import { Path } from "@/components/Path";
 import { Toolkit } from "@/components/Toolkit";
 import { Arcade } from "@/components/Arcade";
 import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
+import { Intro } from "@/components/Intro";
 
 export default function Home() {
   return (
     <SmoothScroll>
       <Nav />
       <main>
-        <Hero />
-        <About />
+        <Intro hero={<Hero />} bio={<About />} />
         <Work />
         <Path />
         <Toolkit />
         <Arcade />
         <Contact />
       </main>
+      <Footer />
     </SmoothScroll>
   );
 }

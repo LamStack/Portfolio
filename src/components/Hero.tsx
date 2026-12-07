@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MORSE, REPLIES, decode } from "@/lib/morse";
 import { Symbols } from "./Morse";
+import { ParticleHead } from "./ParticleHead";
 
 type Source = "key" | "camera" | "demo";
 type CamState = "off" | "loading" | "on" | "error";
@@ -171,7 +172,8 @@ export function Hero() {
     let flare = "#ff3d2e";
     let ink = "#0e1233";
     const readColors = () => {
-      const css = getComputedStyle(document.documentElement);
+      // Read from the canvas so the hero's own (dark) palette applies.
+      const css = getComputedStyle(canvas);
       cobalt = css.getPropertyValue("--cobalt").trim() || cobalt;
       soft = css.getPropertyValue("--cobalt-soft").trim() || soft;
       flare = css.getPropertyValue("--flare").trim() || flare;
@@ -206,7 +208,7 @@ export function Hero() {
       }
 
       // square wave
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 1.75;
       ctx.lineJoin = "round";
       ctx.strokeStyle = cobalt;
       ctx.beginPath();
@@ -235,13 +237,13 @@ export function Hero() {
       // pen head
       ctx.fillStyle = active ? flare : cobalt;
       ctx.beginPath();
-      ctx.arc(w - 5, active ? hi : lo, 5, 0, Math.PI * 2);
+      ctx.arc(w - 4, active ? hi : lo, 3.5, 0, Math.PI * 2);
       ctx.fill();
 
       // decoded letters
       ctx.fillStyle = ink;
       ctx.textAlign = "center";
-      ctx.font = `800 ${Math.round(h * 0.17)}px "Anybody Variable", sans-serif`;
+      ctx.font = `600 ${Math.round(h * 0.17)}px "Playfair Display Variable", Georgia, serif`;
       for (const l of e.labels) ctx.fillText(l.c, x(l.t), h * 0.88);
     };
     raf = requestAnimationFrame(draw);
@@ -275,8 +277,14 @@ export function Hero() {
       (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) ||
         (["BUTTON", "A"].includes(t.tagName) && !t.classList.contains("blink-btn")));
 
+    // While the intro's dot is spinning or opening the bio, space scrolls the page as usual.
+    const journeyBusy = () => {
+      const phase = heroRef.current?.closest<HTMLElement>(".intro")?.dataset.phase;
+      return phase === "spin" || phase === "open";
+    };
+
     const kd = (ev: KeyboardEvent) => {
-      if (ev.code !== "Space" || !heroVisible || isField(ev.target)) return;
+      if (ev.code !== "Space" || !heroVisible || journeyBusy() || isField(ev.target)) return;
       ev.preventDefault();
       if (!ev.repeat) press("key");
     };
@@ -451,18 +459,18 @@ export function Hero() {
 
   return (
     <section id="top" className="hero" ref={heroRef} aria-labelledby="hero-name">
-      <div className="wrap">
-        <h1 id="hero-name" className="hero__name" data-closed={down}>
-          <span>Lamees</span> <span>Adel</span>
-        </h1>
+      <div className="wrap hero__inner">
+        <ParticleHead>
+          <h1 id="hero-name" className="hero__name" data-closed={down}>
+            <span className="w">
+              <span className="hero__dot" data-dot-slot aria-hidden="true" />
+              Lamees
+            </span>{" "}
+            <span className="w">Adel</span>
+          </h1>
+        </ParticleHead>
 
-        <div className="hero__sub">
-          <p className="hero__role">Computer engineer and AI builder in Bahrain. I design and ship AI products, from hiring platforms to assistive tech.</p>
-          <p className="hero__meta">
-            <span className="live-dot" aria-hidden="true" />
-            Product Engineering Intern at DOO
-          </p>
-        </div>
+        <p className="hero__role">Computer engineer and AI builder in Bahrain. I design and ship AI products, from hiring platforms to assistive tech.</p>
 
         <div className="decoder">
           <canvas ref={canvasRef} className="decoder__trace" aria-hidden="true" />

@@ -9,7 +9,7 @@ const facts = [
 
 export function About() {
   return (
-    <section className="section" aria-labelledby="about-title" style={{ paddingTop: 0 }}>
+    <section className="section bio" aria-labelledby="about-title">
       <div className="wrap about">
         <div className="about__photo">
           <Image

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const links = [
   { id: "work", label: "Work" },
@@ -14,6 +14,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [dark, setDark] = useState(false);
+  const [tone, setTone] = useState<"dark" | "light">("dark");
+  const barRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the theme is set by an inline script before hydration
@@ -31,9 +33,28 @@ export function Nav() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    // Match the bar to whatever sits under it: dark glass over dark areas.
+    let ticking = false;
+    const readTone = () => {
+      ticking = false;
+      const bar = barRef.current;
+      if (!bar) return;
+      const r = bar.getBoundingClientRect();
+      const under = document
+        .elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        .find((el) => !bar.contains(el));
+      setTone(under?.closest<HTMLElement>("[data-tone]")?.dataset.tone === "dark" ? "dark" : "light");
+    };
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(readTone);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -47,13 +68,14 @@ export function Nav() {
     });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       io.disconnect();
     };
   }, []);
 
   return (
-    <header className="nav" data-scrolled={scrolled}>
-      <nav className="wrap nav__inner" aria-label="Main">
+    <header className="nav" data-scrolled={scrolled} data-tone={tone}>
+      <nav className="nav__bar" aria-label="Main" ref={barRef}>
         <a href="#top" className="nav__mark">
           <span className="nav__dot" aria-hidden="true" />
           Lamees Adel
@@ -82,8 +104,8 @@ export function Nav() {
             <path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" />
           </svg>
         </button>
-        <a className="btn btn--small btn--solid" href="#contact">
-          Get in touch
+        <a className="btn btn--cta nav__cta" href="#contact">
+          Work with me
         </a>
       </nav>
     </header>

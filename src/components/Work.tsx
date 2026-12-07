@@ -215,7 +215,7 @@ export function Work() {
     <section id="work" className="section" aria-labelledby="work-title" style={{ background: "var(--paper)" }}>
       <div className="wrap">
         <div className="section-head">
-          <h2 id="work-title" className="section-title">Things I&apos;ve built</h2>
+          <h2 id="work-title" className="section-title">Things I’ve built</h2>
           <p className="section-lede">One company in progress, a few prizes, and a lot of weekends.</p>
         </div>
 

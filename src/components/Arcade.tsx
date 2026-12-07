@@ -323,7 +323,7 @@ const games = [
 export function Arcade() {
   const [g, setG] = useState<(typeof games)[number]["id"]>("reaction");
   return (
-    <section id="arcade" className="section arcade" aria-labelledby="arcade-title">
+    <section id="arcade" className="section arcade" aria-labelledby="arcade-title" data-tone="dark">
       <div className="wrap">
         <div className="section-head">
           <h2 id="arcade-title" className="section-title">Arcade</h2>
