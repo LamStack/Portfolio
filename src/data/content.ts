@@ -32,12 +32,20 @@ export const path: PathYear[] = [
       },
       {
         kind: "work",
-        title: "Product & AI Engineering Intern",
+        title: "Product Engineering Intern",
         org: "DOO",
-        date: "2026, ongoing",
-        description:
-          "Back at DOO after the Builders League, working across product and AI engineering on a three-month internship.",
+        date: "Oct 2026 to now",
+        description: "Back at DOO after the Builders League, working on product engineering for its AI products.",
         current: true,
+      },
+      {
+        kind: "award",
+        title: "The Handover, AI Coding Hackathon",
+        org: "BHash, with team Hackademics",
+        date: "29 to 31 Oct 2026",
+        description:
+          "Three days at Reboot Coding Institute in Seef auditing, fixing and shipping a real-world payment app with AI, as part of team Hackademics.",
+        image: { src: "/images/award-handover.jpg", alt: "Certificate of participation from The Handover hackathon", w: 720, h: 510 },
       },
       {
         kind: "work",
@@ -112,8 +120,8 @@ export const path: PathYear[] = [
         kind: "volunteer",
         title: "Ambassador",
         org: "ThinkSmart for Development and Training",
-        date: "Feb 2025, 1 month",
-        description: "Worked the University of Bahrain career fair, talking with students about career development.",
+        date: "Feb 2025 to Sep 2026",
+        description: "Represented ThinkSmart with students, starting at the University of Bahrain career fair.",
       },
     ],
   },

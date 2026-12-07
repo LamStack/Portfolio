@@ -7,7 +7,7 @@ import { path, type PathKind } from "@/data/content";
 const filters: { id: PathKind | "all"; label: string }[] = [
   { id: "all", label: "Everything" },
   { id: "work", label: "Work" },
-  { id: "award", label: "Awards" },
+  { id: "award", label: "Competitions" },
   { id: "volunteer", label: "Volunteering" },
   { id: "study", label: "Study" },
 ];
@@ -26,7 +26,7 @@ export function Path() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="path-title" className="section-title">The path so far</h2>
-          <p className="section-lede">Jobs, prizes, volunteering and the degree, newest first.</p>
+          <p className="section-lede">Jobs, competitions, volunteering and the degree, newest first.</p>
         </div>
 
         <div className="filters" role="group" aria-label="Filter the timeline">

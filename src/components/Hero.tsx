@@ -450,7 +450,7 @@ export function Hero() {
           <p className="hero__role">Computer engineer and AI builder in Bahrain. I design and ship AI products, from hiring platforms to assistive tech.</p>
           <p className="hero__meta">
             <span className="live-dot" aria-hidden="true" />
-            Product & AI Engineering Intern at DOO
+            Product Engineering Intern at DOO
           </p>
         </div>
 
