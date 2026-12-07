@@ -26,9 +26,9 @@ export function About() {
             About
           </h2>
           <p>
-            I&apos;m Lamees, a computer engineering student at the University of Bahrain. I build AI that people
-            actually touch: assessments that feel like games, support agents that answer in seconds, a camera that
-            listens to blinks.
+            I&apos;m Lamees, a computer engineering student at the University of Bahrain. I build AI products for
+            real users: a hiring platform that tests skills instead of CVs, support agents for Gulf businesses, and a
+            system that turns eye blinks into speech.
           </p>
           <p>
             I&apos;ve led teams through challenges, exhibitions and startup competitions, and I like the part where an

@@ -447,7 +447,7 @@ export function Hero() {
         </h1>
 
         <div className="hero__sub">
-          <p className="hero__role">Computer engineer and AI builder in Bahrain. I make AI that people can play with.</p>
+          <p className="hero__role">Computer engineer and AI builder in Bahrain. I design and ship AI products, from hiring platforms to assistive tech.</p>
           <p className="hero__meta">
             <span className="live-dot" aria-hidden="true" />
             Product & AI Engineering Intern at DOO
