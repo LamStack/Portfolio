@@ -67,7 +67,8 @@ export const projects: Project[] = [
     name: "Salmaniya Medical Complex",
     tagline: "A hospital site built right to left first.",
     description:
-      "A full Arabic website for مجمع السلمانية الطبي, Bahrain's largest hospital, covering departments, services and visitor information.",
+      "A full Arabic website for مجمع السلمانية الطبي, Bahrain's largest hospital, covering departments, services and visitor information. Built in cooperation with the إعلام project team.",
+    highlight: "In cooperation with the إعلام project team",
     tags: ["HTML", "CSS", "RTL", "Arabic UX"],
     repo: "https://github.com/LamStack/SalmaniyaMedicalComplex",
     live: "https://lamstack.github.io/SalmaniyaMedicalComplex/",
