@@ -32,30 +32,12 @@ export const projects: Project[] = [
     highlight: "1st place, Senior Projects",
   },
   {
-    name: "Wafid",
-    tagline: "A travel companion that knows you've landed.",
-    description:
-      "Wakes up when a phone starts roaming in a new country, using telecom network signals instead of GPS, so the traveler never has to open it. An agent verifies the number with CAMARA Number Verification, spots the border crossing with CAMARA Device Status, writes a personal arrival briefing with Claude and stays on as a chat companion for the trip.",
-    tags: ["CAMARA APIs", "Claude API", "Next.js"],
-    repo: "https://github.com/LamStack/Wafid",
-    highlight: "GSMA MENA Ignite Hackathon, with Nokia",
-  },
-  {
     name: "Wasl",
     tagline: "Customer support chat for Gulf businesses.",
     description:
       "An Intercom-style support app. A business uploads its knowledge base and gets a live chat widget for its site, answered by an AI agent called WaslAgent. It grew out of VoiceAI, my voice agent project.",
     tags: ["AI agents", "Live chat", "Knowledge base", "Embeddable widget"],
     live: "https://wasl-navy.vercel.app",
-  },
-  {
-    name: "BrightSmile Triage Console",
-    tagline: "An AI front desk that keeps calm.",
-    description:
-      "A prototype triage console for a dental clinic with two staff and three slots left. It decides who gets handled first across a VIP cancellation, an angry double charge, a same-day request and more. Plain HTML, CSS and JavaScript, no backend.",
-    tags: ["JavaScript", "AI prototyping", "UX"],
-    repo: "https://github.com/LamStack/BuildersLeageChallenge",
-    highlight: "DOO Builders League challenge",
   },
   {
     name: "Azure AI Language Chatbot",
@@ -82,19 +64,12 @@ export const projects: Project[] = [
     tags: ["OpenAI API", "Python", "MongoDB"],
   },
   {
-    name: "StuServe",
-    tagline: "Student talent, real clients.",
-    description:
-      "A marketplace that connects Bahraini students with people who need design, tutoring, photography, writing and more, designed to make student work look as credible as it is.",
-    tags: ["HTML", "CSS", "Design system"],
-    repo: "https://github.com/LamStack/StuServe",
-  },
-  {
     name: "Salmaniya Medical Complex",
     tagline: "A hospital site built right to left first.",
     description:
       "A full Arabic website for مجمع السلمانية الطبي, Bahrain's largest hospital, covering departments, services and visitor information.",
     tags: ["HTML", "CSS", "RTL", "Arabic UX"],
     repo: "https://github.com/LamStack/SalmaniyaMedicalComplex",
+    live: "https://lamstack.github.io/SalmaniyaMedicalComplex/",
   },
 ];

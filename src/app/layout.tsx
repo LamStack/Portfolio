@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Lamees Adel, Computer Engineer & AI Builder",
   description:
-    "Portfolio of Lamees Adel: Computer Engineering student, Azure AI Engineer Associate, and builder of AI products like Auctor, BlinkTalk, Wafid and Wasl.",
+    "Portfolio of Lamees Adel: Computer Engineering student, Azure AI Engineer Associate, and builder of AI products like Auctor, BlinkTalk and Wasl.",
   keywords: [
     "Lamees Adel",
     "Computer Engineer",

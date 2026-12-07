@@ -31,7 +31,7 @@ export function About() {
             listens to blinks.
           </p>
           <p>
-            I&apos;ve led teams through hackathons, exhibitions and startup competitions, and I like the part where an
+            I&apos;ve led teams through challenges, exhibitions and startup competitions, and I like the part where an
             idea turns into something you can click before the week is out.
           </p>
           <dl className="facts">
