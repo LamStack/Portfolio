@@ -1,6 +1,6 @@
 export const socials = {
   github: "https://github.com/LamStack",
-  linkedin: "https://www.linkedin.com/in/lamees-adel/",
+  linkedin: "https://www.linkedin.com/in/lameess/",
   email: "lamees1dawood@outlook.com",
 };
 
